@@ -28,8 +28,9 @@ function parseDecklist() {
     var mtgosbRE   = /^SB:\s+(\d+)*\s*(.+)/; // Sideboard lines begin with SB:
     var mwsRE      = /^\s*(\d+)\s+\[.*\]\s+(.+)/; // MWS, what an ugly format
     var mwssbRE    = /^SB:\s*(\d+)\s+\[.*\]\s(.+)/; // MWS, what an ugly format
-    var tosbRE     = /^Sideboard|SIDEBOARD:/; // Tappedout looks like MTGO, except sideboard begins with Sideboard:  Salvation, same, but no colon
-    var moxfieldRE = /^(\d+) (.*)? \(\w+\) (\S+-?)+( \*?(?:F|E)\*?)?$/ // Moxfield: 1 Collector Ouphe (PLST) MH1-158 *F*
+    var tosbRE     = /^Side ?(b|B)oard|SIDEBOARD:?/; // Tappedout looks like MTGO, except sideboard begins with Sideboard:  Salvation, same, but no colon
+    var moxfieldRE = /^(\d+) (.*)? \(\w+\) (\S+-?)+( \*?(?:F|E)\*?)?$/; // Moxfield: 1 Collector Ouphe (PLST) MH1-158 *F*
+    var mainboardRE = /^Main ?(b|B)oard:?/;
 
     // Loop through all the cards in the main deck field
     in_sb = false;
@@ -37,8 +38,12 @@ function parseDecklist() {
         deckmain[i] = deckmain[i].trim()
         deckmain[i] = deckmain[i].replace("\"", "");
         deckmain[i] = deckmain[i].replace(/\*+/, "");
+
+        if (mainboardRE.exec(deckmain[i]) != null) {
+            in_sb = false;
+        }
         // Parse for Magic Workstation style deck
-        if (mwsRE.exec(deckmain[i]) != null) {
+        else if (mwsRE.exec(deckmain[i]) != null) {
             quantity = mwsRE.exec(deckmain[i])[1];
             card = mwsRE.exec(deckmain[i])[2];
 
@@ -166,8 +171,12 @@ function parseDecklist() {
             list_add(list, recognized.n, quantity);
             goodcards.push(recognized);
         } else {
-            list_add(list, "?? "+card, quantity);
-            unrecognized[htmlEncode(card)] = 1;
+            if(card.includes("(Cmpn.)")) {
+                list_add(list, card, quantity);
+            } else {
+                list_add(list, "?? "+card, quantity);
+                unrecognized[htmlEncode(card)] = 1;
+            }
         }
         return card;
     }
@@ -467,8 +476,8 @@ function htmlEncode(string) {
 }
 
 $(document).ready(function() {
-    $('#import-csv-button').on('click', function(event) {
-        importCSV(event);
+    $('#import-melee-csv-button').on('click', function(event) {
+        importMeleeCSV(event);
     });
     $('#import-decklist-lol-button').on('click', async function(event) {
         await importDecklistLol(event);
@@ -607,7 +616,7 @@ async function * asyncLinesFromFile(file) {
 }
 
 
-function importCSV(event) {
+function importMeleeCSV(event) {
     let file = $('#decklist-file-input').prop('files')[0];
     if (!file) {
         alert("Please select a file!");
@@ -647,6 +656,8 @@ function importCSV(event) {
                         records.forEach(function(card) {
                             if (card.c === 99) { // 99 indicates sideboard
                                 sideBoardText += card.q + ' ' + card.n + '\n';
+                            } else if (card.c === 4) { // 4 indicates Companion
+                                sideBoardText += card.q + ' (Cmpn.) ' + card.n + '\n';
                             } else {
                                 mainDeckText += card.q + ' ' + card.n + '\n';
                                 mainDeckCount += card.q;
