@@ -626,11 +626,24 @@ function importMeleeCSV(event) {
     Papa.parse(file, {
         header: true,
         skipEmptyLines: true,
-        complete: function(results) {
+        complete: async function(results) {
             let firstDeck = true;
             let dl;
+            let progress = $('#import-progress');
+            let importButtons = $('#import-melee-csv-button, #import-decklist-lol-button');
+            let total = results.data.length;
 
-            results.data.forEach(function(data, i) {
+            importButtons.prop('disabled', true);
+            progress.show();
+
+            try {
+            for (let i = 0; i < total; i++) {
+                let data = results.data[i];
+
+                // Update the counter and yield to the browser so it can repaint
+                progress.text('Processing ' + (i + 1) + '/' + total + '...');
+                await new Promise(resolve => setTimeout(resolve, 0));
+
                 if (data.DecklistName) {
                     $('#deckname').val(data.DecklistName);
                 }
@@ -701,15 +714,22 @@ function importMeleeCSV(event) {
                         alert('Error processing row ' + (i + 2) + ': ' + e);
                     }
                 }
-            });
+            }
 
             if (dl) {
+                progress.text('Generating PDF...');
+                await new Promise(resolve => setTimeout(resolve, 0));
+
                 let filename = "decklists.pdf";
                 savePDF(dl, filename);
                 
                 addLogoToDL(dl);
                 let domdl = dl.output('dataurlstring');
                 $('iframe').attr('src', domdl);
+            }
+            } finally {
+                progress.hide().text('');
+                importButtons.prop('disabled', false);
             }
         }
     });
