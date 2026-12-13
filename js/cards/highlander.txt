@@ -17,6 +17,7 @@ Sol Ring 3
 Underworld Breach 3
 Vampiric Tutor 3
 White Plume Adventurer 3
+Broadside Bombardiers 2
 Channel 2
 Demonic Tutor 2
 Force of Will 2
@@ -34,27 +35,31 @@ Tinker 2
 Tolarian Academy 2
 Treasure Cruise 2
 Psychic Frog 2
+Wasteland 2
 Wrenn and Six 2
 Abhorrent Oculus 1
 Ancient Tomb 1
 Balance 1
 Barrowgoyf 1
+Beseech the Mirror 1
 Bolas's Citadel 1
-Broadside Bombardiers 1
 Caves of Chaos Adventurer 1
 Comet, Stellar Pup 1
 Crop Rotation 1
 Deadpool, Trading Card 1
 Deathrite Shaman 1
 Demonic Counsel 1
+Demonic Consultation 1
 Dig Through Time 1
 Dreadhorde Arcanist 1
 Emperor of Bones 1
 Fable of the Mirror-Breaker // Reflection of Kiki-Jiki 1
 Forth Eorlingas! 1
+Gaea's Cradle 1
 Gamble 1
 Gifts Ungiven 1
 Goblin Recruiter 1
+Icetill Explorer 1
 Intuition 1
 Karakas 1
 Library of Alexandria 1
@@ -85,6 +90,5 @@ True-Name Nemesis 1
 Undermountain Adventurer 1
 Uro, Titan of Nature's Wrath 1
 Urza's Saga 1
-Wasteland 1
 Wishclaw Talisman 1
 Yawgmoth's Will 1
